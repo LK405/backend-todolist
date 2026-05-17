@@ -4,12 +4,30 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+var connectDB = require('./config/db');
+
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var tasksRouter = require('./routes/tasks');
 var goalsRouter = require('./routes/goals');
 
 var app = express();
+
+async function initializeDatabase() {
+    try {
+        if (process.env.DATABASE === 'MONGODB') {
+          await connectDB();
+          console.log("MongoDB conectado");
+        } 
+    } catch (error) {
+        console.error("Error inicializando base de datos:", error);
+    }
+}
+
+initializeDatabase();
+
+
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -23,6 +41,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((req, res, next) => {
   if ( req.headers.authorization && req.headers.authorization === '123456'){
+     
     next();
   } else {
     res.status(401).json({ error: 'No autorizado ' });

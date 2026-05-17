@@ -38,3 +38,5 @@ Todas las rutas requieren la siguiente cabecera (**Header**):
 *   **DELETE** `/removeGoal/:id`: Eliminar un objetivo por su ID.
 
  
+
+ 
